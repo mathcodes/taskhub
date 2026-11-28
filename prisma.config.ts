@@ -12,6 +12,9 @@ export default defineConfig({
   engine: "classic",
   datasource: {
     url: env("DATABASE_URL"),
-    // directUrl is defined in prisma/schema.prisma (Neon pooler vs direct for migrations)
+    // Migrations (migrate deploy/dev) use DIRECT_URL when set, e.g. Neon's non-pooler
+    // connection string; otherwise they fall back to DATABASE_URL. The running app
+    // always connects with DATABASE_URL.
+    directUrl: process.env.DIRECT_URL?.trim() || undefined,
   },
 });

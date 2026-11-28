@@ -5,8 +5,8 @@ generator client {
   output   = "../src/generated/prisma"
 }
 
-// Use `DATABASE_URL` for queries and migrations. (Neon: if migrate deploy times out with a pooler host,
-// run migrations with a direct connection string, or use a separate CI job—see VERCEL.md.)
+// The app queries with `DATABASE_URL`. Migrations use `DIRECT_URL` when it is set (see prisma.config.ts,
+// which overrides the URLs below for the migrate engine), so a Neon pooler URL can stay in DATABASE_URL.
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
