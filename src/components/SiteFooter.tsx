@@ -31,6 +31,10 @@ export function SiteFooter() {
           </a>
         </nav>
       </div>
+      <p className="mx-auto max-w-6xl px-4 pb-2 text-right text-[11px] text-zinc-500">
+        &copy; 2026 Jon Christie &middot;{" "}
+        <a href="https://jonchristie.net" className="transition hover:text-zinc-300">jonchristie.net</a>
+      </p>
     </footer>
   );
 }
